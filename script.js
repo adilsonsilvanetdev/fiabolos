@@ -195,7 +195,15 @@ document.querySelectorAll(".produto").forEach((card) => {
       foto: existente?.foto || foto,
     });
     atualizarCarrinho();
-    if (janelaCarrinho?.showModal) janelaCarrinho.showModal();
+    quantidadeSelecionada = 1;
+    atualizarQuantidadeSelecionada();
+    const botaoAdicionar = card.querySelector("[data-adicionar-carrinho]");
+    if (botaoAdicionar) {
+      botaoAdicionar.textContent = "Adicionado ao carrinho";
+      window.setTimeout(() => {
+        botaoAdicionar.textContent = "Adicionar ao carrinho";
+      }, 1400);
+    }
   });
 });
 
