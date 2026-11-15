@@ -881,3 +881,33 @@ a {
 
 
 
+
+.acoes-produto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.seletor-quantidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quantidade-produto {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.acoes-produto .botao-adicionar-carrinho {
+  margin-top: 0;
+}
+
+@media (max-width: 520px) {
+  .acoes-produto .botao-adicionar-carrinho {
+    flex: 1 1 auto;
+  }
+}

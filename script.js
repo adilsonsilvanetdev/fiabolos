@@ -166,23 +166,36 @@ if (janelaCarrinho && botaoFecharCarrinho) {
   });
 }
 
-document.querySelectorAll("[data-adicionar-carrinho]").forEach((botao) => {
-  botao.addEventListener("click", () => {
-    const card = botao.closest(".produto");
-    const nome = card?.dataset.nome;
+document.querySelectorAll(".produto").forEach((card) => {
+  const quantidadeEl = card.querySelector("[data-quantidade-produto]");
+  let quantidadeSelecionada = 1;
+
+  const atualizarQuantidadeSelecionada = () => {
+    if (quantidadeEl) quantidadeEl.textContent = String(quantidadeSelecionada);
+  };
+
+  card.querySelector("[data-diminuir-produto]")?.addEventListener("click", () => {
+    quantidadeSelecionada = Math.max(1, quantidadeSelecionada - 1);
+    atualizarQuantidadeSelecionada();
+  });
+
+  card.querySelector("[data-aumentar-produto]")?.addEventListener("click", () => {
+    quantidadeSelecionada += 1;
+    atualizarQuantidadeSelecionada();
+  });
+
+  card.querySelector("[data-adicionar-carrinho]")?.addEventListener("click", () => {
+    const nome = card.dataset.nome;
     if (!nome) return;
 
     const foto = card.querySelector("img")?.getAttribute("src");
     const existente = carrinho.get(nome);
     carrinho.set(nome, {
-      quantidade: existente ? existente.quantidade + 1 : 1,
+      quantidade: (existente?.quantidade || 0) + quantidadeSelecionada,
       foto: existente?.foto || foto,
     });
     atualizarCarrinho();
-    botao.textContent = "Adicionado ao carrinho";
-    window.setTimeout(() => {
-      botao.textContent = "Adicionar ao carrinho";
-    }, 1400);
+    if (janelaCarrinho?.showModal) janelaCarrinho.showModal();
   });
 });
 
