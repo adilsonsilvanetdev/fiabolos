@@ -673,6 +673,67 @@ a {
   font-size: 0.9rem;
 }
 
+.credito-desenvolvimento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin: 1rem auto 0;
+  font-size: 0.82rem;
+}
+
+.credito-desenvolvimento a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.credito-desenvolvimento a:hover {
+  color: #925b60;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.logo-desenvolvedor {
+  display: block;
+  width: 8.5rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+}
+
+.logo-desenvolvedor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.instagram-desenvolvedor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.instagram-desenvolvedor svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.instagram-desenvolvedor .ponto-instagram {
+  fill: currentColor;
+  stroke: none;
+}
+
+.credito-desenvolvimento a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 @media (max-width: 850px) {
   .grade-produtos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
