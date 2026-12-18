@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conheça os bolos e doces da Fia Bolos & Doces, em São Paulo. Consulte opções e faça seu pedido pelo WhatsApp.">
   <title>Fia Bolos &amp; Doces | Bolos para celebrar</title>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="script.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="script.js?v=8" defer></script>
 </head>
 <body>
   <header class="topo" id="inicio">
@@ -65,6 +65,15 @@
       <ul class="itens-carrinho" data-itens-carrinho aria-label="Produtos selecionados"></ul>
       <a class="botao-enviar-carrinho" data-enviar-carrinho href="https://wa.me/5511994093043" aria-disabled="true" tabindex="-1">Enviar pedido ao WhatsApp</a>
     </section>
+  </dialog>
+
+  <dialog class="janela-foto" data-janela-foto aria-label="Foto ampliada">
+    <button class="fechar-foto" type="button" data-fechar-foto aria-label="Fechar foto ampliada">×</button>
+    <div class="foto-ampliada-area" data-area-foto-ampliada>
+      <img class="foto-ampliada" data-foto-ampliada alt="">
+      <span class="lupa-foto" data-lupa-foto aria-hidden="true"></span>
+    </div>
+    <p class="dica-lupa">Mova o cursor ou o dedo sobre a foto para ver os detalhes.</p>
   </dialog>
 
   <main>

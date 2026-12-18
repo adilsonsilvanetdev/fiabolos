@@ -510,6 +510,110 @@ a {
   border-radius: 0.45rem;
   background: #eee8e2;
   object-fit: cover;
+  cursor: zoom-in;
+}
+
+.produto > img:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: -3px;
+}
+
+.janela-foto {
+  position: fixed;
+  width: min(94vw, 72rem);
+  max-width: none;
+  max-height: 94dvh;
+  padding: 3.5rem 1.25rem 1rem;
+  overflow: auto;
+  border: 1px solid rgba(255, 253, 250, 0.2);
+  border-radius: 0.8rem;
+  color: #fffdfa;
+  background: rgba(35, 18, 12, 0.97);
+}
+
+.janela-foto[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.janela-foto::backdrop {
+  background: rgba(20, 12, 9, 0.82);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.fechar-foto {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(255, 253, 250, 0.4);
+  border-radius: 50%;
+  color: #fffdfa;
+  background: rgba(255, 253, 250, 0.1);
+  font: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fechar-foto:hover,
+.fechar-foto:focus-visible {
+  background: rgba(255, 253, 250, 0.22);
+}
+
+.fechar-foto:focus-visible {
+  outline: 2px solid #fffdfa;
+  outline-offset: 3px;
+}
+
+.foto-ampliada-area {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.foto-ampliada {
+  display: block;
+  max-width: min(88vw, 68rem);
+  max-height: calc(94dvh - 8rem);
+  border-radius: 0.35rem;
+  object-fit: contain;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.lupa-foto {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  width: clamp(8rem, 22vw, 13rem);
+  aspect-ratio: 1;
+  border: 3px solid #fffdfa;
+  border-radius: 50%;
+  background-color: #fffdfa;
+  background-repeat: no-repeat;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.lupa-foto.visivel {
+  display: block;
+}
+
+.dica-lupa {
+  margin: 0.85rem 0 0;
+  color: rgba(255, 253, 250, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .nome-item-carrinho {
