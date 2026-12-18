@@ -35,22 +35,28 @@ if (janelaFoto && botaoFecharFoto) {
 }
 
 const videoPrincipal = document.querySelector(".video-principal");
+const secaoProdutos = document.querySelector("#produtos");
 if (videoPrincipal && "IntersectionObserver" in window) {
   let videoVisivel = false;
+  let produtosVisiveis = false;
   const atualizarReproducaoVideo = () => {
-    if (videoVisivel && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (videoVisivel && !produtosVisiveis && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       videoPrincipal.play().catch(() => {});
     } else {
       videoPrincipal.pause();
     }
   };
 
-  const observadorVideo = new IntersectionObserver(([entrada]) => {
-    videoVisivel = entrada.isIntersecting;
+  const observadorVideo = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.target === videoPrincipal) videoVisivel = entrada.isIntersecting;
+      if (entrada.target === secaoProdutos) produtosVisiveis = entrada.isIntersecting;
+    });
     atualizarReproducaoVideo();
-  }, { threshold: 0.15 });
+  }, { threshold: 0 });
 
   observadorVideo.observe(videoPrincipal);
+  if (secaoProdutos) observadorVideo.observe(secaoProdutos);
   document.addEventListener("visibilitychange", atualizarReproducaoVideo);
 }
 
