@@ -35,12 +35,12 @@ if (janelaFoto && botaoFecharFoto) {
 }
 
 const videoPrincipal = document.querySelector(".video-principal");
-const secaoProdutos = document.querySelector("#produtos");
+const gradeProdutos = document.querySelector(".grade-produtos");
 if (videoPrincipal && "IntersectionObserver" in window) {
   let videoVisivel = false;
-  let produtosVisiveis = false;
+  let gradeProdutosVisivel = false;
   const atualizarReproducaoVideo = () => {
-    if (videoVisivel && !produtosVisiveis && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (videoVisivel && !gradeProdutosVisivel && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       videoPrincipal.play().catch(() => {});
     } else {
       videoPrincipal.pause();
@@ -50,13 +50,13 @@ if (videoPrincipal && "IntersectionObserver" in window) {
   const observadorVideo = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (entrada.target === videoPrincipal) videoVisivel = entrada.isIntersecting;
-      if (entrada.target === secaoProdutos) produtosVisiveis = entrada.isIntersecting;
+      if (entrada.target === gradeProdutos) gradeProdutosVisivel = entrada.isIntersecting;
     });
     atualizarReproducaoVideo();
   }, { threshold: 0 });
 
   observadorVideo.observe(videoPrincipal);
-  if (secaoProdutos) observadorVideo.observe(secaoProdutos);
+  if (gradeProdutos) observadorVideo.observe(gradeProdutos);
   document.addEventListener("visibilitychange", atualizarReproducaoVideo);
 }
 
