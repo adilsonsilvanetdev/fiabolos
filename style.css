@@ -585,35 +585,6 @@ a {
   max-height: calc(94dvh - 8rem);
   border-radius: 0.35rem;
   object-fit: contain;
-  cursor: crosshair;
-  touch-action: none;
-}
-
-.lupa-foto {
-  position: absolute;
-  z-index: 1;
-  display: none;
-  width: clamp(8rem, 22vw, 13rem);
-  aspect-ratio: 1;
-  border: 3px solid #fffdfa;
-  border-radius: 50%;
-  background-color: #fffdfa;
-  background-repeat: no-repeat;
-  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.lupa-foto.visivel {
-  display: block;
-}
-
-.dica-lupa {
-  margin: 0.85rem 0 0;
-  color: rgba(255, 253, 250, 0.8);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  text-align: center;
 }
 
 .nome-item-carrinho {

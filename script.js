@@ -5,8 +5,6 @@ const botaoAbrirCarrinho = document.querySelector("[data-abrir-carrinho]");
 const botaoFecharCarrinho = document.querySelector("[data-fechar-carrinho]");
 const janelaFoto = document.querySelector("[data-janela-foto]");
 const imagemAmpliada = document.querySelector("[data-foto-ampliada]");
-const areaFotoAmpliada = document.querySelector("[data-area-foto-ampliada]");
-const lupaFoto = document.querySelector("[data-lupa-foto]");
 const botaoFecharFoto = document.querySelector("[data-fechar-foto]");
 
 function abrirFoto(imagem) {
@@ -34,31 +32,6 @@ if (janelaFoto && botaoFecharFoto) {
   janelaFoto.addEventListener("click", (evento) => {
     if (evento.target === janelaFoto) janelaFoto.close();
   });
-  janelaFoto.addEventListener("close", () => lupaFoto?.classList.remove("visivel"));
-}
-
-if (imagemAmpliada && areaFotoAmpliada && lupaFoto) {
-  imagemAmpliada.addEventListener("pointermove", (evento) => {
-    const imagemRect = imagemAmpliada.getBoundingClientRect();
-    const areaRect = areaFotoAmpliada.getBoundingClientRect();
-    const x = evento.clientX - imagemRect.left;
-    const y = evento.clientY - imagemRect.top;
-    if (x < 0 || y < 0 || x > imagemRect.width || y > imagemRect.height) {
-      lupaFoto.classList.remove("visivel");
-      return;
-    }
-
-    lupaFoto.classList.add("visivel");
-    const zoom = 2.5;
-    const larguraLupa = lupaFoto.getBoundingClientRect().width;
-    lupaFoto.style.left = `${evento.clientX - areaRect.left}px`;
-    lupaFoto.style.top = `${evento.clientY - areaRect.top}px`;
-    lupaFoto.style.backgroundImage = `url("${imagemAmpliada.currentSrc || imagemAmpliada.src}")`;
-    lupaFoto.style.backgroundSize = `${imagemRect.width * zoom}px ${imagemRect.height * zoom}px`;
-    lupaFoto.style.backgroundPosition = `${larguraLupa / 2 - x * zoom}px ${larguraLupa / 2 - y * zoom}px`;
-  });
-
-  imagemAmpliada.addEventListener("pointerleave", () => lupaFoto.classList.remove("visivel"));
 }
 
 if (menuButton && menu) {
