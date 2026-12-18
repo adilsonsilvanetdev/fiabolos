@@ -34,6 +34,26 @@ if (janelaFoto && botaoFecharFoto) {
   });
 }
 
+const videoPrincipal = document.querySelector(".video-principal");
+if (videoPrincipal && "IntersectionObserver" in window) {
+  let videoVisivel = false;
+  const atualizarReproducaoVideo = () => {
+    if (videoVisivel && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoPrincipal.play().catch(() => {});
+    } else {
+      videoPrincipal.pause();
+    }
+  };
+
+  const observadorVideo = new IntersectionObserver(([entrada]) => {
+    videoVisivel = entrada.isIntersecting;
+    atualizarReproducaoVideo();
+  }, { threshold: 0.15 });
+
+  observadorVideo.observe(videoPrincipal);
+  document.addEventListener("visibilitychange", atualizarReproducaoVideo);
+}
+
 if (menuButton && menu) {
   menuButton.addEventListener("click", () => {
     const aberto = menu.classList.toggle("aberto");
